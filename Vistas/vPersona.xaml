@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lgavidiaS5.Vistas.vPersona"
+             Title="vPersona">
+
+    <VerticalStackLayout
+        Spacing="20"
+        Padding="20">
+
+        <Label 
+            Text="Vista de personas"
+            VerticalOptions="Center" 
+            FontSize="18"
+            HorizontalOptions="Center" />
+
+        <Entry x:Name="txtPersona"
+               Placeholder="Ingrese una persona" />
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!-- Botón Agregar -->
+            <Button x:Name="btnAgregar"
+                    Text="Agregar"
+                    Clicked="btnAgregar_Clicked"
+                    Grid.Row="0"
+                    Grid.Column="0" />
+
+            <!-- Mensaje -->
+            <Label x:Name="lblMensaje"
+                   Grid.Row="1"
+                   Grid.Column="0" />
+
+            <!-- Botón Listar -->
+            <Button x:Name="btnListar"
+                    Text="Listar Persona"
+                    Clicked="btnListar_Clicked"
+                    Grid.Row="2"
+                    Grid.Column="0" />
+
+            <!-- Lista de Personas -->
+            <CollectionView x:Name="listaPersona"
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            SelectionMode="Single">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- ID -->
+                            <Label Text="{Binding Id}"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+
+                            <!-- Nombre -->
+                            <Label Text="{Binding Name}"
+                                   Grid.Column="1"
+                                   VerticalOptions="Center" />
+
+                            <!-- Botón Editar -->
+                            <Button Text="✏"
+                                    FontSize="14"
+                                    Grid.Column="2"
+                                    BackgroundColor="#FFC107"
+                                    CornerRadius="10"
+                                    Clicked="BtnEditar_Clicked"
+                                    CommandParameter="{Binding .}" />
+
+                            <!-- Botón Eliminar -->
+                            <Button Text="🗑"
+                                    FontSize="14"
+                                    Grid.Column="3"
+                                    BackgroundColor="#E53935"
+                                    CornerRadius="10"
+                                    Clicked="BtnEliminar_Clicked"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
